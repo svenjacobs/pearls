@@ -5,11 +5,11 @@
   Dismissal is persisted in localStorage ("don't show again").
 -->
 <script lang="ts">
-  import { browser } from '$app/environment'
-  import Button from '$lib/components/Button.svelte'
-  import { installPrompt } from '$lib/installPrompt.svelte'
-  import * as m from '$lib/paraglide/messages.js'
-  import { getInstallPromptDismissed, setInstallPromptDismissed } from '$lib/storage'
+  import Button from '#lib/components/Button.svelte'
+  import { installPrompt } from '#lib/installPrompt.svelte.ts'
+  import * as m from '#lib/paraglide/messages.js'
+  import { getInstallPromptDismissed, setInstallPromptDismissed } from '#lib/storage.ts'
+  import { browser } from '$app/env'
 
   // True when the app is already running as an installed PWA.
   const isStandalone = (): boolean => {

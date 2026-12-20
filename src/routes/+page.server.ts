@@ -1,9 +1,9 @@
 import { fail, redirect } from '@sveltejs/kit'
 import { sample } from 'es-toolkit'
 
+import { gameRepository, sessionRepository } from '#lib/server/repository/index.ts'
+import { getAllSessionIds } from '#lib/server/session/session.ts'
 import { resolve } from '$app/paths'
-import { gameRepository, sessionRepository } from '$lib/server/repository'
-import { getAllSessionIds } from '$lib/server/session/session'
 
 import type { Actions, PageServerLoad } from './$types'
 

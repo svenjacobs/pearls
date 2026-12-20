@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('$lib/server/pubsub', () => ({ addGlobalGameHook: vi.fn() }))
+vi.mock('#lib/server/pubsub.ts', () => ({ addGlobalGameHook: vi.fn() }))
 
-import { addGlobalGameHook } from '$lib/server/pubsub'
+import { addGlobalGameHook } from '#lib/server/pubsub.ts'
 
 import { GET } from './+server'
 

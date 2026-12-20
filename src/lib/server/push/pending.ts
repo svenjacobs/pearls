@@ -1,4 +1,4 @@
-import { redis } from '$lib/server/redis'
+import { redis } from '#lib/server/redis/index.ts'
 
 export type PendingNotification =
   | { type: 'turn'; inviteCode: string; baseUrl: string }

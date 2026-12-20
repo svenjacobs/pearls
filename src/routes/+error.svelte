@@ -1,7 +1,7 @@
 <script lang="ts">
+  import * as m from '#lib/paraglide/messages.js'
   import { resolve } from '$app/paths'
   import { page } from '$app/state'
-  import * as m from '$lib/paraglide/messages.js'
 
   const STATUS_META: Record<number, { heading: () => string; detail: () => string }> = {
     404: {

@@ -1,21 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('web-push', () => ({
-  default: {
-    setVapidDetails: vi.fn(),
-    sendNotification: vi.fn().mockResolvedValue(undefined),
-  },
+vi.mock('web-push')
+
+vi.mock('$app/env/private', () => ({
+  VAPID_SUBJECT: 'mailto:test@example.com',
+  VAPID_PUBLIC_KEY: 'test-pub-key',
+  VAPID_PRIVATE_KEY: 'test-priv-key',
 }))
 
-vi.mock('$env/dynamic/private', () => ({
-  env: {
-    VAPID_SUBJECT: 'mailto:test@example.com',
-    VAPID_PUBLIC_KEY: 'test-pub-key',
-    VAPID_PRIVATE_KEY: 'test-priv-key',
-  },
-}))
-
-vi.mock('$lib/server/repository', () => ({
+vi.mock('#lib/server/repository/index.ts', () => ({
   playerRepository: { findById: vi.fn() },
   pushSubscriptionRepository: {
     findAll: vi.fn().mockResolvedValue([]),
@@ -32,25 +25,25 @@ vi.mock('./pending', () => ({
   clearPendingNotification: vi.fn(),
 }))
 
-vi.mock('$lib/server/logger', () => ({
+vi.mock('#lib/server/logger.ts', () => ({
   logger: {
     error: vi.fn(),
     info: vi.fn(),
   },
 }))
 
-import webpush from 'web-push'
+import * as webpush from 'web-push'
 
-import { logger } from '$lib/server/logger'
-import { isPlayerActive } from '$lib/server/push/activity'
+import { logger } from '#lib/server/logger.ts'
+import { isPlayerActive } from '#lib/server/push/activity.ts'
 import {
   dispatchGameFinishedNotification,
   dispatchTurnNotification,
   notifyGameFinished,
   notifyPlayerTurn,
-} from '$lib/server/push/notify'
-import { clearPendingNotification, setPendingNotification } from '$lib/server/push/pending'
-import { playerRepository, pushSubscriptionRepository } from '$lib/server/repository'
+} from '#lib/server/push/notify.ts'
+import { clearPendingNotification, setPendingNotification } from '#lib/server/push/pending.ts'
+import { playerRepository, pushSubscriptionRepository } from '#lib/server/repository/index.ts'
 
 const makeSub = (endpoint = 'https://push.example.com/sub', locale = 'en') => ({
   endpoint,

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('$lib/server/repository', () => ({
+vi.mock('#lib/server/repository/index.ts', () => ({
   sessionRepository: { findById: vi.fn() },
   gameRepository: { findById: vi.fn() },
   reactionRepository: {
@@ -9,18 +9,22 @@ vi.mock('$lib/server/repository', () => ({
   },
 }))
 
-vi.mock('$lib/server/pubsub', () => ({
+vi.mock('#lib/server/pubsub.ts', () => ({
   publishGameEvent: vi.fn(),
 }))
 
-vi.mock('$lib/server/session/session', () => ({
+vi.mock('#lib/server/session/session.ts', () => ({
   getSessionId: vi.fn(),
 }))
 
-import { publishGameEvent } from '$lib/server/pubsub'
-import { gameRepository, reactionRepository, sessionRepository } from '$lib/server/repository'
-import type { Game, GameSession } from '$lib/server/repository/types'
-import { getSessionId } from '$lib/server/session/session'
+import { publishGameEvent } from '#lib/server/pubsub.ts'
+import {
+  gameRepository,
+  reactionRepository,
+  sessionRepository,
+} from '#lib/server/repository/index.ts'
+import type { Game, GameSession } from '#lib/server/repository/types.ts'
+import { getSessionId } from '#lib/server/session/session.ts'
 
 import { POST } from './+server'
 

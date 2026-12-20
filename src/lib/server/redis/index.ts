@@ -1,7 +1,7 @@
 import { createClient } from 'redis'
 
-import { env } from '$env/dynamic/private'
-import { logger } from '$lib/server/logger'
+import { logger } from '#lib/server/logger.ts'
+import * as env from '$app/env/private'
 
 let client: ReturnType<typeof createClient> = undefined!
 

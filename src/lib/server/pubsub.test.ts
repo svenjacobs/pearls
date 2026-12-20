@@ -7,16 +7,20 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('$lib/server/redis', () => ({
+vi.mock('#lib/server/redis/index.ts', () => ({
   redis: {
     publish: vi.fn(),
     duplicate: vi.fn(),
   },
 }))
 
-import type { GameEvent } from '$lib/server/pubsub'
-import { addGameListener, initSharedSubscriber, teardownSharedSubscriber } from '$lib/server/pubsub'
-import { redis } from '$lib/server/redis'
+import type { GameEvent } from '#lib/server/pubsub.ts'
+import {
+  addGameListener,
+  initSharedSubscriber,
+  teardownSharedSubscriber,
+} from '#lib/server/pubsub.ts'
+import { redis } from '#lib/server/redis/index.ts'
 
 // Per-channel subscribe callbacks captured from the fake subscriber.
 const subscribeHandlers = new Map<string, (msg: string) => void>()

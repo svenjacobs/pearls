@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('$lib/server/ai/reactions', () => ({
+vi.mock('#lib/server/ai/reactions.ts', () => ({
   hasTripleRoll: vi.fn().mockReturnValue(false),
   triggerAiReactions: vi.fn().mockResolvedValue(undefined),
 }))
 
-vi.mock('$lib/server/repository', () => ({
+vi.mock('#lib/server/repository/index.ts', () => ({
   gameRepository: {
     getBoardAndStaged: vi.fn(),
     setStaged: vi.fn(),
@@ -16,18 +16,18 @@ vi.mock('$lib/server/repository', () => ({
   },
 }))
 
-vi.mock('$lib/server/pubsub', () => ({
+vi.mock('#lib/server/pubsub.ts', () => ({
   publishGameEvent: vi.fn().mockResolvedValue(undefined),
 }))
 
-vi.mock('$lib/server/game/turn-flow', () => ({
+vi.mock('#lib/server/game/turn-flow.ts', () => ({
   commitAndAdvanceTurn: vi.fn(),
 }))
 
-import { hasTripleRoll, triggerAiReactions } from '$lib/server/ai/reactions'
-import { commitAndAdvanceTurn } from '$lib/server/game/turn-flow'
-import { gameRepository, turnRepository } from '$lib/server/repository'
-import type { Turn } from '$lib/server/repository/types'
+import { hasTripleRoll, triggerAiReactions } from '#lib/server/ai/reactions.ts'
+import { commitAndAdvanceTurn } from '#lib/server/game/turn-flow.ts'
+import { gameRepository, turnRepository } from '#lib/server/repository/index.ts'
+import type { Turn } from '#lib/server/repository/types.ts'
 
 import { performRoll, performSelect } from './service'
 

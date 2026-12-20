@@ -1,5 +1,5 @@
-import { env } from '$env/dynamic/private'
-import { redis } from '$lib/server/redis'
+import { redis } from '#lib/server/redis/index.ts'
+import * as env from '$app/env/private'
 
 const INACTIVITY_SECONDS = parseInt(env.PUSH_INACTIVITY_SECONDS ?? '300', 10)
 const key = (gameId: string, playerId: string) => `player-activity:${gameId}:${playerId}`

@@ -24,7 +24,7 @@
  * stale state by last-modified time.
  */
 
-import type { ReactionType } from '$lib/reactions'
+import type { ReactionType } from '#lib/reactions.ts'
 
 export type GameStatus = 'waiting' | 'playing' | 'finished'
 

@@ -1,8 +1,8 @@
 import { createId } from '@paralleldrive/cuid2'
 
-import { MAX_PEARLS, SLOTS } from '$lib/server/game/constants'
-import { type GameEvent, publishGameEvent } from '$lib/server/pubsub'
-import { redis } from '$lib/server/redis'
+import { MAX_PEARLS, SLOTS } from '#lib/server/game/constants.ts'
+import { type GameEvent, publishGameEvent } from '#lib/server/pubsub.ts'
+import { redis } from '#lib/server/redis/index.ts'
 
 import type { Game, GameStatus } from './types'
 const INITIAL_BOARD = Array<number>(SLOTS).fill(MAX_PEARLS)

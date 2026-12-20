@@ -5,7 +5,7 @@
  * (last-round, die-value) descending on both axes.
  */
 
-import type { GameInitiative, InitiativeRollState } from '$lib/server/repository/types'
+import type { GameInitiative, InitiativeRollState } from '#lib/server/repository/types.ts'
 
 /** Creates a fresh initiative state for the given set of players (round 1). */
 export const createInitiative = (playerIds: string[]): GameInitiative => {

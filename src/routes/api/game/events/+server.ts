@@ -1,8 +1,8 @@
-import type { GameEvent } from '$lib/server/pubsub'
-import { addGameListener } from '$lib/server/pubsub'
-import { markPlayerActive, markPlayerInactive } from '$lib/server/push/activity'
-import { clearPendingNotification } from '$lib/server/push/pending'
-import { requireSession } from '$lib/server/request-guards'
+import type { GameEvent } from '#lib/server/pubsub.ts'
+import { addGameListener } from '#lib/server/pubsub.ts'
+import { markPlayerActive, markPlayerInactive } from '#lib/server/push/activity.ts'
+import { clearPendingNotification } from '#lib/server/push/pending.ts'
+import { requireSession } from '#lib/server/request-guards.ts'
 
 import type { RequestHandler } from './$types'
 

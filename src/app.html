@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon-180x180.png" />
     <!--
       Service-worker registration. Intentionally inline rather than delegated to
-      the SvelteKitPWA plugin's injectRegister option: that option uses Vite's
+      the PWA plugin's injectRegister option: that option uses Vite's
       transformIndexHtml hook, which only runs during the build/dev pass and is
       never applied to pages rendered at request time by the adapter-node server.
       Absolute paths are required because relative ones (the plugin's default)

@@ -1,5 +1,5 @@
-import type { PushSubscriptionJSON } from '$lib/server/push/types'
-import { redis } from '$lib/server/redis'
+import type { PushSubscriptionJSON } from '#lib/server/push/types.ts'
+import { redis } from '#lib/server/redis/index.ts'
 
 const key = (playerId: string) => `player:${playerId}:push-subscriptions`
 

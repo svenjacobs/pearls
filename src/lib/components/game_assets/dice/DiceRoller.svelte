@@ -19,9 +19,9 @@
 <script lang="ts">
   import { untrack } from 'svelte'
 
-  import { playDieLand } from '$lib/audio.js'
-  import type { DieModel } from '$lib/dice.js'
-  import * as m from '$lib/paraglide/messages.js'
+  import { playDieLand } from '#lib/audio.js'
+  import type { DieModel } from '#lib/dice.js'
+  import * as m from '#lib/paraglide/messages.js'
 
   import DiceShaker from './DiceShaker.svelte'
   import Die from './Die.svelte'

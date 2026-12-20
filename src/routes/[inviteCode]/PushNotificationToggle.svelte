@@ -1,14 +1,14 @@
 <script lang="ts">
-  import { browser } from '$app/environment'
-  import { page } from '$app/stores'
-  import { urlBase64ToUint8Array } from '$lib/base64'
-  import { notification } from '$lib/notification.svelte'
-  import * as m from '$lib/paraglide/messages.js'
+  import { urlBase64ToUint8Array } from '#lib/base64.ts'
+  import { notification } from '#lib/notification.svelte.ts'
+  import * as m from '#lib/paraglide/messages.js'
+  import { browser } from '$app/env'
+  import { page } from '$app/state'
 
   type Props = { class?: string }
   let { class: className = '' }: Props = $props()
 
-  const vapidPublicKey = $derived(($page.data as { vapidPublicKey?: string | null }).vapidPublicKey)
+  const vapidPublicKey = $derived((page.data as { vapidPublicKey?: string | null }).vapidPublicKey)
 
   const isSupported = $derived(
     browser && 'serviceWorker' in navigator && 'PushManager' in window && !!vapidPublicKey,

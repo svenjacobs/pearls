@@ -4,9 +4,9 @@
   enabled. Exposes onSseReaction and handleReact for the parent to wire up.
 -->
 <script lang="ts">
-  import { notification } from '$lib/notification.svelte'
-  import * as m from '$lib/paraglide/messages.js'
-  import { REACTIONS, type ReactionType } from '$lib/reactions'
+  import { notification } from '#lib/notification.svelte.ts'
+  import * as m from '#lib/paraglide/messages.js'
+  import { REACTIONS, type ReactionType } from '#lib/reactions.ts'
 
   import type { FloatingReaction } from './ReactionOverlay.svelte'
   import ReactionOverlay from './ReactionOverlay.svelte'

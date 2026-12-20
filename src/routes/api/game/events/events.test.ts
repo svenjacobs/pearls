@@ -1,18 +1,18 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('$lib/server/request-guards', () => ({ requireSession: vi.fn() }))
-vi.mock('$lib/server/pubsub', () => ({ addGameListener: vi.fn() }))
-vi.mock('$lib/server/push/activity', () => ({
+vi.mock('#lib/server/request-guards.ts', () => ({ requireSession: vi.fn() }))
+vi.mock('#lib/server/pubsub.ts', () => ({ addGameListener: vi.fn() }))
+vi.mock('#lib/server/push/activity.ts', () => ({
   markPlayerActive: vi.fn(),
   markPlayerInactive: vi.fn(),
 }))
-vi.mock('$lib/server/push/pending', () => ({ clearPendingNotification: vi.fn() }))
+vi.mock('#lib/server/push/pending.ts', () => ({ clearPendingNotification: vi.fn() }))
 
-import type { GameEvent } from '$lib/server/pubsub'
-import { addGameListener } from '$lib/server/pubsub'
-import { markPlayerActive, markPlayerInactive } from '$lib/server/push/activity'
-import type { GameSession } from '$lib/server/repository/types'
-import { requireSession } from '$lib/server/request-guards'
+import type { GameEvent } from '#lib/server/pubsub.ts'
+import { addGameListener } from '#lib/server/pubsub.ts'
+import { markPlayerActive, markPlayerInactive } from '#lib/server/push/activity.ts'
+import type { GameSession } from '#lib/server/repository/types.ts'
+import { requireSession } from '#lib/server/request-guards.ts'
 
 import { GET } from './+server'
 

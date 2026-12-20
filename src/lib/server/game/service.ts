@@ -7,24 +7,28 @@
 
 import { delay } from 'es-toolkit'
 
-import { hasTripleRoll, triggerAiReactions } from '$lib/server/ai/reactions'
+import { hasTripleRoll, triggerAiReactions } from '#lib/server/ai/reactions.ts'
 import {
   advanceRound,
   applyRoll,
   createInitiative,
   isRoundComplete,
   isTied,
-} from '$lib/server/game/initiative'
+} from '#lib/server/game/initiative.ts'
 import {
   canFormAnyTarget,
   canFormTarget,
   hasPerfectRoll,
   isValidSelection,
-} from '$lib/server/game/state'
-import { commitAndAdvanceTurn } from '$lib/server/game/turn-flow'
-import { publishGameEvent } from '$lib/server/pubsub'
-import { gameRepository, initiativeRepository, turnRepository } from '$lib/server/repository'
-import type { GameInitiative } from '$lib/server/repository/types'
+} from '#lib/server/game/state.ts'
+import { commitAndAdvanceTurn } from '#lib/server/game/turn-flow.ts'
+import { publishGameEvent } from '#lib/server/pubsub.ts'
+import {
+  gameRepository,
+  initiativeRepository,
+  turnRepository,
+} from '#lib/server/repository/index.ts'
+import type { GameInitiative } from '#lib/server/repository/types.ts'
 
 // ── Roll ──────────────────────────────────────────────────────────────────────
 

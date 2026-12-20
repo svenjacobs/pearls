@@ -6,8 +6,8 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { REACTION_THROTTLE_MS } from '$lib/server/game/constants'
-import { reactionRepository } from '$lib/server/repository/reaction'
+import { REACTION_THROTTLE_MS } from '#lib/server/game/constants.ts'
+import { reactionRepository } from '#lib/server/repository/reaction.ts'
 
 const GAME_ID = 'game-test'
 const PLAYER_A = 'player-a'
@@ -115,7 +115,7 @@ describe('reactionRepository', () => {
     expect(await reactionRepository.isThrottled(GAME_ID, PLAYER_A)).toBe(true)
     // Verify the TTL is set (> 0 means expiring key; Redis returns -1 for no TTL).
     // We import redis directly to check the TTL field.
-    const { redis } = await import('$lib/server/redis')
+    const { redis } = await import('#lib/server/redis/index.ts')
     const ttl = await redis.ttl(`reaction-throttle:${GAME_ID}:${PLAYER_A}`)
     expect(ttl).toBeGreaterThan(0)
     expect(ttl).toBeLessThanOrEqual(Math.ceil(REACTION_THROTTLE_MS / 1_000))

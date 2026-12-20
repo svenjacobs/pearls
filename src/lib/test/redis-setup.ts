@@ -1,7 +1,6 @@
 /**
- * Vitest globalSetup — starts a throwaway Redis container before the test
- * suite and injects REDIS_URL into process.env so the redis client module
- * picks it up via $env/dynamic/private.
+ * Vitest globalSetup starts a throwaway Redis container. The worker setup
+ * passes its connection URL directly to connectRedis.
  *
  * The returned teardown function stops the container after all tests finish.
  */

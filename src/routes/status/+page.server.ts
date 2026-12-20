@@ -1,4 +1,4 @@
-import { getStats } from '$lib/server/repository/status'
+import { getStats } from '#lib/server/repository/status.ts'
 
 import type { PageServerLoad } from './$types'
 

@@ -5,12 +5,12 @@
   routes; the title and button label are supplied as props.
 -->
 <script lang="ts">
-  import { copyToClipboard } from '$lib/clipboard'
-  import Button from '$lib/components/Button.svelte'
-  import CloseButton from '$lib/components/CloseButton.svelte'
-  import PearlThemePicker from '$lib/components/PearlThemePicker.svelte'
-  import * as m from '$lib/paraglide/messages.js'
-  import { getPlayerName, setPlayerName } from '$lib/storage'
+  import { copyToClipboard } from '#lib/clipboard.ts'
+  import Button from '#lib/components/Button.svelte'
+  import CloseButton from '#lib/components/CloseButton.svelte'
+  import PearlThemePicker from '#lib/components/PearlThemePicker.svelte'
+  import * as m from '#lib/paraglide/messages.js'
+  import { getPlayerName, setPlayerName } from '#lib/storage.ts'
 
   interface Props {
     title: string
@@ -115,8 +115,10 @@
               <button
                 type="button"
                 class="font-medium text-amber-600 underline hover:no-underline dark:text-amber-400"
-                onclick={() => (nameValue = suggestion)}>{suggestion}</button
+                onclick={() => (nameValue = suggestion)}
               >
+                {suggestion}
+              </button>
             </p>
           {/if}
         {/if}
@@ -138,9 +140,9 @@
             {m.form_share_link_hint()}
           </p>
           <div class="flex min-w-0 font-mono text-sm text-gray-600 dark:text-gray-300">
-            <span class="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap"
-              >{urlSplit.head}</span
-            >
+            <span class="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap">
+              {urlSplit.head}
+            </span>
             <span class="shrink-0">{urlSplit.tail}</span>
           </div>
           <Button

@@ -1,23 +1,22 @@
-import type { Handle, ServerInit } from '@sveltejs/kit'
+import type { Handle, ServerInit } from '@sveltejs/kit/hooks'
 
-import { building } from '$app/environment'
-import { env } from '$env/dynamic/private'
-import { getTextDirection } from '$lib/paraglide/runtime'
-import { paraglideMiddleware } from '$lib/paraglide/server'
-import { logger } from '$lib/server/logger'
+import { getTextDirection } from '#lib/paraglide/runtime.js'
+import { paraglideMiddleware } from '#lib/paraglide/server.js'
+import { logger } from '#lib/server/logger.ts'
 import {
   addGlobalGameHook,
   initSharedSubscriber,
   teardownSharedSubscriber,
-} from '$lib/server/pubsub'
-import { startDeferredWorker, stopDeferredWorker } from '$lib/server/push/deferred-worker'
-import { notifyGameFinished, notifyPlayerTurn } from '$lib/server/push/notify'
-import { connectRedis, disconnectRedis } from '$lib/server/redis'
-import { gameRepository } from '$lib/server/repository'
+} from '#lib/server/pubsub.ts'
+import { startDeferredWorker, stopDeferredWorker } from '#lib/server/push/deferred-worker.ts'
+import { notifyGameFinished, notifyPlayerTurn } from '#lib/server/push/notify.ts'
+import { connectRedis, disconnectRedis } from '#lib/server/redis/index.ts'
+import { gameRepository } from '#lib/server/repository/index.ts'
+import { building } from '$app/env'
+import * as env from '$app/env/private'
 
 const paraglideHandle: Handle = ({ event, resolve }) =>
-  paraglideMiddleware(event.request, ({ request: localizedRequest, locale }) => {
-    event.request = localizedRequest
+  paraglideMiddleware(event.request, ({ locale }) => {
     return resolve(event, {
       transformPageChunk: ({ html }) =>
         html.replace('%lang%', locale).replace('%dir%', getTextDirection(locale)),

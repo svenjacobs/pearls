@@ -18,15 +18,17 @@
 >
   <span class="text-center text-sm text-gray-500 dark:text-gray-400">{label}</span>
   <div class="relative overflow-hidden">
-    <span class="invisible text-5xl font-bold tabular-nums sm:text-7xl" aria-hidden="true"
-      >{value}</span
-    >
+    <span class="invisible text-5xl font-bold tabular-nums sm:text-7xl" aria-hidden="true">
+      {value}
+    </span>
     {#key value}
       <span
         class="absolute inset-0 flex items-center justify-center text-5xl font-bold text-gray-900 tabular-nums sm:text-7xl dark:text-white"
         in:fly={{ y: direction * 40, duration: 300, easing: cubicOut }}
-        out:fly={{ y: direction * -40, duration: 300, easing: cubicOut }}>{value}</span
+        out:fly={{ y: direction * -40, duration: 300, easing: cubicOut }}
       >
+        {value}
+      </span>
     {/key}
   </div>
 </div>

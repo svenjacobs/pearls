@@ -1,8 +1,8 @@
 import { createId } from '@paralleldrive/cuid2'
 import { sample } from 'es-toolkit'
 
-import { PEARL_THEMES } from '$lib/pearl-themes'
-import { redis } from '$lib/server/redis'
+import { PEARL_THEMES } from '#lib/pearl-themes.ts'
+import { redis } from '#lib/server/redis/index.ts'
 
 import type { Player } from './types'
 

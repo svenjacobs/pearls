@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { browser } from '$app/environment'
-  import * as m from '$lib/paraglide/messages.js'
-  import { getTheme, setTheme, type Theme } from '$lib/storage'
+  import * as m from '#lib/paraglide/messages.js'
+  import { getTheme, setTheme, type Theme } from '#lib/storage.ts'
+  import { browser } from '$app/env'
 
   interface Props {
     class?: string

@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('$lib/storage', () => ({
+vi.mock('#lib/storage.ts', () => ({
   getMute: vi.fn(),
   setMute: vi.fn(),
 }))
 
-import { getMute, setMute } from '$lib/storage'
+import { getMute, setMute } from '#lib/storage.ts'
 
 const mockGetMute = vi.mocked(getMute)
 const mockSetMute = vi.mocked(setMute)

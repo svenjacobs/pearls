@@ -10,7 +10,7 @@ import {
   clearPendingNotification,
   setPendingNotification,
   takePendingNotification,
-} from '$lib/server/push/pending'
+} from '#lib/server/push/pending.ts'
 
 const settle = () => new Promise<void>((resolve) => setTimeout(resolve, 20))
 

@@ -6,13 +6,13 @@
   (live timer while the game is in progress, "waiting" label otherwise).
 -->
 <script lang="ts">
+  import { GameBoard } from '#lib'
+  import LeaveGameButton from '#lib/components/LeaveGameButton.svelte'
+  import { formatDuration } from '#lib/duration.ts'
+  import * as m from '#lib/paraglide/messages.js'
+  import { getThemeColors } from '#lib/pearl-themes.ts'
   import { goto } from '$app/navigation'
   import { resolve } from '$app/paths'
-  import { GameBoard } from '$lib'
-  import LeaveGameButton from '$lib/components/LeaveGameButton.svelte'
-  import { formatDuration } from '$lib/duration'
-  import * as m from '$lib/paraglide/messages.js'
-  import { getThemeColors } from '$lib/pearl-themes'
 
   import type { ActiveGameEntry } from './+page.server'
 
@@ -60,9 +60,9 @@
       {game.score === 1 ? m.boards_point() : m.boards_points({ score: game.score })}
     </span>
     {#if game.startedAt != null}
-      <span class="font-mono text-xs text-gray-500 dark:text-gray-400"
-        >{formatDuration(elapsed)}</span
-      >
+      <span class="font-mono text-xs text-gray-500 dark:text-gray-400">
+        {formatDuration(elapsed)}
+      </span>
     {:else}
       <span class="text-xs text-gray-400 dark:text-gray-500">{m.game_status_waiting()}</span>
     {/if}

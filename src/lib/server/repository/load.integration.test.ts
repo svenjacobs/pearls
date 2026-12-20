@@ -6,9 +6,9 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { gameRepository } from '$lib/server/repository/game'
-import { playerRepository } from '$lib/server/repository/player'
-import { turnRepository } from '$lib/server/repository/turn'
+import { gameRepository } from '#lib/server/repository/game.ts'
+import { playerRepository } from '#lib/server/repository/player.ts'
+import { turnRepository } from '#lib/server/repository/turn.ts'
 
 describe('load: concurrent games and players', () => {
   it('creates 20 games with 4 players each concurrently without data corruption', async () => {

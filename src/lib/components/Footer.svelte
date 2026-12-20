@@ -8,13 +8,15 @@
     target="_blank"
     rel="noopener noreferrer"
     class="text-amber-600 transition-colors hover:underline active:underline dark:text-amber-500"
-    >Pearls</a
   >
+    Pearls
+  </a>
   &bull; {__APP_VERSION__}
   &bull;
   <a
     href={resolve('/status')}
     class="text-amber-600 transition-colors hover:underline active:underline dark:text-amber-500"
-    >Status</a
   >
+    Status
+  </a>
 </footer>

@@ -1,9 +1,9 @@
 import type { Cookies } from '@sveltejs/kit'
 import { error } from '@sveltejs/kit'
 
-import { sessionRepository, turnRepository } from '$lib/server/repository'
-import type { GameSession, Turn } from '$lib/server/repository/types'
-import { getSessionId } from '$lib/server/session/session'
+import { sessionRepository, turnRepository } from '#lib/server/repository/index.ts'
+import type { GameSession, Turn } from '#lib/server/repository/types.ts'
+import { getSessionId } from '#lib/server/session/session.ts'
 
 /**
  * Resolves the session from the request cookies.

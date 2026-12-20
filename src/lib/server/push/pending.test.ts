@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('$lib/server/redis', () => ({
+vi.mock('#lib/server/redis/index.ts', () => ({
   redis: {
     set: vi.fn().mockResolvedValue('OK'),
     del: vi.fn().mockResolvedValue(1),
@@ -12,8 +12,8 @@ import {
   clearPendingNotification,
   setPendingNotification,
   takePendingNotification,
-} from '$lib/server/push/pending'
-import { redis } from '$lib/server/redis'
+} from '#lib/server/push/pending.ts'
+import { redis } from '#lib/server/redis/index.ts'
 
 const turnNotification = {
   type: 'turn' as const,

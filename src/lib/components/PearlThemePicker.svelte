@@ -4,16 +4,16 @@
   with a search field and actual Pearl previews. Persists to localStorage.
 -->
 <script lang="ts">
-  import Pearl from '$lib/components/game_assets/board/Pearl.svelte'
-  import * as m from '$lib/paraglide/messages.js'
+  import Pearl from '#lib/components/game_assets/board/Pearl.svelte'
+  import * as m from '#lib/paraglide/messages.js'
   import {
     DEFAULT_THEME_ID,
     PEARL_THEMES,
     type PearlTheme,
     THEME_GROUPS,
     type ThemeGroup,
-  } from '$lib/pearl-themes'
-  import { getPearlTheme, setPearlTheme } from '$lib/storage'
+  } from '#lib/pearl-themes.ts'
+  import { getPearlTheme, setPearlTheme } from '#lib/storage.ts'
 
   let selected = $state(DEFAULT_THEME_ID)
   let open = $state(false)

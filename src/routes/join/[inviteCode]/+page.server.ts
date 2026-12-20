@@ -1,12 +1,16 @@
 import { error, redirect } from '@sveltejs/kit'
 import { randomInt } from 'es-toolkit'
 
+import { MAX_NAME_LENGTH } from '#lib/player-name.ts'
+import { MAX_PLAYERS } from '#lib/server/game/constants.ts'
+import { inviteUrl } from '#lib/server/invite.ts'
+import {
+  gameRepository,
+  playerRepository,
+  sessionRepository,
+} from '#lib/server/repository/index.ts'
+import { getAllSessionIds } from '#lib/server/session/session.ts'
 import { resolve } from '$app/paths'
-import { MAX_NAME_LENGTH } from '$lib/player-name'
-import { MAX_PLAYERS } from '$lib/server/game/constants'
-import { inviteUrl } from '$lib/server/invite'
-import { gameRepository, playerRepository, sessionRepository } from '$lib/server/repository'
-import { getAllSessionIds } from '$lib/server/session/session'
 
 import type { Actions, PageServerLoad } from './$types'
 

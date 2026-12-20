@@ -2,11 +2,11 @@ import { describe, expect, it, vi } from 'vitest'
 
 const mockPublishGameEvent = vi.fn().mockResolvedValue(undefined)
 
-vi.mock('$lib/server/pubsub', () => ({
+vi.mock('#lib/server/pubsub.ts', () => ({
   publishGameEvent: mockPublishGameEvent,
 }))
 
-vi.mock('$lib/server/repository/cleanup', () => ({
+vi.mock('#lib/server/repository/cleanup.ts', () => ({
   cleanupRepository: {
     deleteStaleGames: vi.fn().mockResolvedValue({ deleted: 3, errors: 0 }),
     deleteOrphanedSessions: vi.fn().mockResolvedValue({ deleted: 1, errors: 0 }),
@@ -21,8 +21,9 @@ const makeRequest = (auth?: string) =>
 
 describe('POST /api/admin/cleanup', () => {
   it('returns 401 when Authorization header is missing', async () => {
-    vi.doMock('$env/dynamic/private', () => ({
-      env: { CLEANUP_SECRET: 'secret', CLEANUP_STALE_GAME_DAYS: '7' },
+    vi.doMock('$app/env/private', () => ({
+      CLEANUP_SECRET: 'secret',
+      CLEANUP_STALE_GAME_DAYS: '7',
     }))
     const { POST } = await import('./+server')
     const res = await POST({ request: makeRequest() } as never)
@@ -31,8 +32,9 @@ describe('POST /api/admin/cleanup', () => {
   })
 
   it('returns 401 when secret is wrong', async () => {
-    vi.doMock('$env/dynamic/private', () => ({
-      env: { CLEANUP_SECRET: 'secret', CLEANUP_STALE_GAME_DAYS: '7' },
+    vi.doMock('$app/env/private', () => ({
+      CLEANUP_SECRET: 'secret',
+      CLEANUP_STALE_GAME_DAYS: '7',
     }))
     const { POST } = await import('./+server')
     const res = await POST({ request: makeRequest('wrong') } as never)
@@ -41,8 +43,9 @@ describe('POST /api/admin/cleanup', () => {
   })
 
   it('returns 503 when CLEANUP_SECRET is not set', async () => {
-    vi.doMock('$env/dynamic/private', () => ({
-      env: { CLEANUP_SECRET: '', CLEANUP_STALE_GAME_DAYS: '7' },
+    vi.doMock('$app/env/private', () => ({
+      CLEANUP_SECRET: '',
+      CLEANUP_STALE_GAME_DAYS: '7',
     }))
     const { POST } = await import('./+server')
     const res = await POST({ request: makeRequest('secret') } as never)
@@ -51,8 +54,9 @@ describe('POST /api/admin/cleanup', () => {
   })
 
   it('returns 200 with deletion counts on success', async () => {
-    vi.doMock('$env/dynamic/private', () => ({
-      env: { CLEANUP_SECRET: 'secret', CLEANUP_STALE_GAME_DAYS: '7' },
+    vi.doMock('$app/env/private', () => ({
+      CLEANUP_SECRET: 'secret',
+      CLEANUP_STALE_GAME_DAYS: '7',
     }))
     const { POST } = await import('./+server')
     const res = await POST({ request: makeRequest('secret') } as never)
@@ -67,8 +71,9 @@ describe('POST /api/admin/cleanup', () => {
   })
 
   it('publishes refresh event when games are deleted', async () => {
-    vi.doMock('$env/dynamic/private', () => ({
-      env: { CLEANUP_SECRET: 'secret', CLEANUP_STALE_GAME_DAYS: '7' },
+    vi.doMock('$app/env/private', () => ({
+      CLEANUP_SECRET: 'secret',
+      CLEANUP_STALE_GAME_DAYS: '7',
     }))
     mockPublishGameEvent.mockClear()
     const { POST } = await import('./+server')
@@ -78,10 +83,11 @@ describe('POST /api/admin/cleanup', () => {
   })
 
   it('does not publish event when no games are deleted', async () => {
-    vi.doMock('$env/dynamic/private', () => ({
-      env: { CLEANUP_SECRET: 'secret', CLEANUP_STALE_GAME_DAYS: '7' },
+    vi.doMock('$app/env/private', () => ({
+      CLEANUP_SECRET: 'secret',
+      CLEANUP_STALE_GAME_DAYS: '7',
     }))
-    vi.doMock('$lib/server/repository/cleanup', () => ({
+    vi.doMock('#lib/server/repository/cleanup.ts', () => ({
       cleanupRepository: {
         deleteStaleGames: vi.fn().mockResolvedValue({ deleted: 0, errors: 0 }),
         deleteOrphanedSessions: vi.fn().mockResolvedValue({ deleted: 0, errors: 0 }),

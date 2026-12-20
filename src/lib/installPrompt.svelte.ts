@@ -8,7 +8,7 @@
  * `window.__deferredInstallPrompt`. This module picks up that early-captured
  * event and also keeps listening for any later ones.
  */
-import { browser } from '$app/environment'
+import { browser } from '$app/env'
 
 interface BeforeInstallPromptEvent extends Event {
   readonly platforms: string[]

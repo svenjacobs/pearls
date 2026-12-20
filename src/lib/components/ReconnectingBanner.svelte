@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as m from '$lib/paraglide/messages.js'
+  import * as m from '#lib/paraglide/messages.js'
 
   // Unobtrusive banner shown while the SSE stream is disconnected and the client
   // is attempting to reconnect. Pinned to the top, works in light and dark mode.

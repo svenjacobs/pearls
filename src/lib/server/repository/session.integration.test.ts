@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { sessionRepository } from '$lib/server/repository/session'
+import { sessionRepository } from '#lib/server/repository/session.ts'
 
 const GAME_ID = 'game-abc'
 const PLAYER_ID = 'player-xyz'

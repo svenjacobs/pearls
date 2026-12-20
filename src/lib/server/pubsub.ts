@@ -9,9 +9,9 @@
  * Channel per game: `game:{gameId}`
  */
 
-import type { ReactionType } from '$lib/reactions'
-import { logger } from '$lib/server/logger'
-import { redis } from '$lib/server/redis'
+import type { ReactionType } from '#lib/reactions.ts'
+import { logger } from '#lib/server/logger.ts'
+import { redis } from '#lib/server/redis/index.ts'
 
 import type { GameStatus } from './repository/types'
 

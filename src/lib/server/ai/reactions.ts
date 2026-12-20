@@ -1,9 +1,13 @@
 import { delay, randomInt, sample } from 'es-toolkit'
 
-import { REACTION_TYPES, type ReactionType } from '$lib/reactions'
-import { publishGameEvent } from '$lib/server/pubsub'
-import { gameRepository, playerRepository, reactionRepository } from '$lib/server/repository'
-import type { Die } from '$lib/server/repository/types'
+import { REACTION_TYPES, type ReactionType } from '#lib/reactions.ts'
+import { publishGameEvent } from '#lib/server/pubsub.ts'
+import {
+  gameRepository,
+  playerRepository,
+  reactionRepository,
+} from '#lib/server/repository/index.ts'
+import type { Die } from '#lib/server/repository/types.ts'
 
 const POSITIVE_REACTIONS = REACTION_TYPES.filter((t): t is ReactionType => t !== 'frown')
 

@@ -1,5 +1,5 @@
-import { logger } from '$lib/server/logger'
-import { redis } from '$lib/server/redis'
+import { logger } from '#lib/server/logger.ts'
+import { redis } from '#lib/server/redis/index.ts'
 
 import { isPlayerActive } from './activity'
 import { dispatchGameFinishedNotification, dispatchTurnNotification } from './notify'

@@ -1,13 +1,13 @@
 <script lang="ts">
   import { debounce } from 'es-toolkit'
 
+  import CloseButton from '#lib/components/CloseButton.svelte'
+  import ReconnectingBanner from '#lib/components/ReconnectingBanner.svelte'
+  import { formatDuration } from '#lib/duration.ts'
+  import * as m from '#lib/paraglide/messages.js'
+  import { getThemeColors } from '#lib/pearl-themes.ts'
+  import { connectSse } from '#lib/sse.ts'
   import { invalidateAll } from '$app/navigation'
-  import CloseButton from '$lib/components/CloseButton.svelte'
-  import ReconnectingBanner from '$lib/components/ReconnectingBanner.svelte'
-  import { formatDuration } from '$lib/duration'
-  import * as m from '$lib/paraglide/messages.js'
-  import { getThemeColors } from '$lib/pearl-themes'
-  import { connectSse } from '$lib/sse'
 
   import type { PageData } from './$types'
   import PlayerBoardCard from './PlayerBoardCard.svelte'

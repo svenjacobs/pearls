@@ -1,23 +1,23 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('$lib/server/ai/strategy', () => ({
+vi.mock('#lib/server/ai/strategy.ts', () => ({
   chooseDiceForTarget: vi.fn(),
   chooseTarget: vi.fn(),
   randomDelay: vi.fn().mockReturnValue(0),
 }))
 
-vi.mock('$lib/server/game/service', () => ({
+vi.mock('#lib/server/game/service.ts', () => ({
   performEndTurn: vi.fn(),
   performInitiativeRoll: vi.fn(),
   performRoll: vi.fn(),
   performSelect: vi.fn(),
 }))
 
-vi.mock('$lib/server/game/state', () => ({
+vi.mock('#lib/server/game/state.ts', () => ({
   reachableTargets: vi.fn(),
 }))
 
-vi.mock('$lib/server/repository', () => ({
+vi.mock('#lib/server/repository/index.ts', () => ({
   gameRepository: {
     getBoardAndStaged: vi.fn(),
   },
@@ -30,16 +30,16 @@ vi.mock('$lib/server/repository', () => ({
   },
 }))
 
-import { chooseDiceForTarget, chooseTarget } from '$lib/server/ai/strategy'
+import { chooseDiceForTarget, chooseTarget } from '#lib/server/ai/strategy.ts'
 import {
   performEndTurn,
   performInitiativeRoll,
   performRoll,
   performSelect,
-} from '$lib/server/game/service'
-import { reachableTargets } from '$lib/server/game/state'
-import { gameRepository, playerRepository, turnRepository } from '$lib/server/repository'
-import type { GameInitiative, Turn } from '$lib/server/repository/types'
+} from '#lib/server/game/service.ts'
+import { reachableTargets } from '#lib/server/game/state.ts'
+import { gameRepository, playerRepository, turnRepository } from '#lib/server/repository/index.ts'
+import type { GameInitiative, Turn } from '#lib/server/repository/types.ts'
 
 import { scheduleAiTurn, triggerAiIfNeeded, triggerAiInitiativeIfNeeded } from './runner'
 

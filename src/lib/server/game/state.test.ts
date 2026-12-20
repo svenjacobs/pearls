@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import type { Die } from '$lib/server/repository/types'
+import type { Die } from '#lib/server/repository/types.ts'
 
 import {
   canFormAnyTarget,

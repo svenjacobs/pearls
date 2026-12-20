@@ -1,9 +1,9 @@
 import { error } from '@sveltejs/kit'
 
-import { REACTION_TYPES } from '$lib/reactions'
-import { publishGameEvent } from '$lib/server/pubsub'
-import { gameRepository, reactionRepository } from '$lib/server/repository'
-import { requireSession } from '$lib/server/request-guards'
+import { REACTION_TYPES } from '#lib/reactions.ts'
+import { publishGameEvent } from '#lib/server/pubsub.ts'
+import { gameRepository, reactionRepository } from '#lib/server/repository/index.ts'
+import { requireSession } from '#lib/server/request-guards.ts'
 
 import type { RequestHandler } from './$types'
 

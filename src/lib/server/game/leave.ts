@@ -1,8 +1,8 @@
 import type { Cookies } from '@sveltejs/kit'
 
-import { handlePlayerLeave } from '$lib/server/game/turn-flow'
-import type { Game, GameSession } from '$lib/server/repository/types'
-import { removeSession } from '$lib/server/session/session'
+import { handlePlayerLeave } from '#lib/server/game/turn-flow.ts'
+import type { Game, GameSession } from '#lib/server/repository/types.ts'
+import { removeSession } from '#lib/server/session/session.ts'
 
 export const leaveGameSession = async (
   cookies: Cookies,

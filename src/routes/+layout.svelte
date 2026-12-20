@@ -1,10 +1,10 @@
 <script lang="ts">
   import { pwaInfo } from 'virtual:pwa-info'
 
-  import { browser } from '$app/environment'
+  import favicon from '#lib/assets/favicon.svg'
+  import { getTheme } from '#lib/storage.ts'
+  import { browser } from '$app/env'
   import { onNavigate } from '$app/navigation'
-  import favicon from '$lib/assets/favicon.svg'
-  import { getTheme } from '$lib/storage'
 
   const webManifestLink = pwaInfo?.webManifest.linkTag ?? ''
 

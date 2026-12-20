@@ -1,13 +1,13 @@
 import { error } from '@sveltejs/kit'
 
-import { computeScore } from '$lib/server/game/state'
+import { computeScore } from '#lib/server/game/state.ts'
 import {
   gameRepository,
   playerRepository,
   sessionRepository,
   turnRepository,
-} from '$lib/server/repository'
-import { getAllSessionIds } from '$lib/server/session/session'
+} from '#lib/server/repository/index.ts'
+import { getAllSessionIds } from '#lib/server/session/session.ts'
 
 import type { PageServerLoad } from './$types'
 
