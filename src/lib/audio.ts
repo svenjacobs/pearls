@@ -1,4 +1,4 @@
-import { getMute, setMute } from '$lib/storage'
+import { getMute, setMute } from '#lib/storage.ts'
 
 let ctx: AudioContext | null = null
 

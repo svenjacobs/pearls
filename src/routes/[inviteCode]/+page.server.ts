@@ -1,28 +1,28 @@
 import type { Cookies } from '@sveltejs/kit'
 import { error, redirect } from '@sveltejs/kit'
 
-import { resolve } from '$app/paths'
-import { MAX_PLAYERS, MIN_PLAYERS } from '$lib/server/game/constants'
-import { createInitiative } from '$lib/server/game/initiative'
-import { leaveGameSession } from '$lib/server/game/leave'
-import { computeScore } from '$lib/server/game/state'
-import { restartGame, startGameNow } from '$lib/server/game/turn-flow'
-import { inviteUrl } from '$lib/server/invite'
-import { publishGameEvent } from '$lib/server/pubsub'
+import { MAX_PLAYERS, MIN_PLAYERS } from '#lib/server/game/constants.ts'
+import { createInitiative } from '#lib/server/game/initiative.ts'
+import { leaveGameSession } from '#lib/server/game/leave.ts'
+import { computeScore } from '#lib/server/game/state.ts'
+import { restartGame, startGameNow } from '#lib/server/game/turn-flow.ts'
+import { inviteUrl } from '#lib/server/invite.ts'
+import { publishGameEvent } from '#lib/server/pubsub.ts'
 import {
   gameRepository,
   initiativeRepository,
   playerRepository,
   sessionRepository,
   turnRepository,
-} from '$lib/server/repository'
+} from '#lib/server/repository/index.ts'
 import {
   addSession,
   getAllSessionIds,
   getSessionId,
   promoteSession,
   removeSession,
-} from '$lib/server/session/session'
+} from '#lib/server/session/session.ts'
+import { resolve } from '$app/paths'
 
 import type { Actions, PageServerLoad } from './$types'
 

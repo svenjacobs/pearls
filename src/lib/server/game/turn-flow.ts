@@ -7,12 +7,12 @@
 
 import { delay } from 'es-toolkit'
 
-import { triggerAiIfNeeded } from '$lib/server/ai/runner'
-import { MAX_PLAYERS, MIN_PLAYERS } from '$lib/server/game/constants'
-import { computeScore, isBoardCleared } from '$lib/server/game/state'
-import { publishGameEvent } from '$lib/server/pubsub'
-import { gameRepository, playerRepository, turnRepository } from '$lib/server/repository'
-import type { Game, Turn, TurnStatus } from '$lib/server/repository/types'
+import { triggerAiIfNeeded } from '#lib/server/ai/runner.ts'
+import { MAX_PLAYERS, MIN_PLAYERS } from '#lib/server/game/constants.ts'
+import { computeScore, isBoardCleared } from '#lib/server/game/state.ts'
+import { publishGameEvent } from '#lib/server/pubsub.ts'
+import { gameRepository, playerRepository, turnRepository } from '#lib/server/repository/index.ts'
+import type { Game, Turn, TurnStatus } from '#lib/server/repository/types.ts'
 
 const autoVoteAiPlayers = async (gameId: string): Promise<void> => {
   const game = await gameRepository.findById(gameId)

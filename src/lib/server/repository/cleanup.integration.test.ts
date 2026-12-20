@@ -4,9 +4,9 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { redis } from '$lib/server/redis'
-import { cleanupRepository } from '$lib/server/repository/cleanup'
-import { gameRepository } from '$lib/server/repository/game'
+import { redis } from '#lib/server/redis/index.ts'
+import { cleanupRepository } from '#lib/server/repository/cleanup.ts'
+import { gameRepository } from '#lib/server/repository/game.ts'
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1_000
 

@@ -1,4 +1,4 @@
-import { redis } from '$lib/server/redis'
+import { redis } from '#lib/server/redis/index.ts'
 
 import { gameRepository } from './game'
 

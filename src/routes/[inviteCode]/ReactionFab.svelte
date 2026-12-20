@@ -7,8 +7,8 @@
   X button or clicks outside the FAB area.
 -->
 <script lang="ts">
-  import * as m from '$lib/paraglide/messages.js'
-  import { REACTION_TYPES, REACTIONS, type ReactionType } from '$lib/reactions'
+  import * as m from '#lib/paraglide/messages.js'
+  import { REACTION_TYPES, REACTIONS, type ReactionType } from '#lib/reactions.ts'
 
   type Props = {
     onreact: (type: ReactionType) => void

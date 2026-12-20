@@ -6,16 +6,16 @@
 
 import { delay, randomInt } from 'es-toolkit'
 
-import { chooseDiceForTarget, chooseTarget } from '$lib/server/ai/strategy'
+import { chooseDiceForTarget, chooseTarget } from '#lib/server/ai/strategy.ts'
 import {
   performEndTurn,
   performInitiativeRoll,
   performRoll,
   performSelect,
-} from '$lib/server/game/service'
-import { reachableTargets } from '$lib/server/game/state'
-import { gameRepository, playerRepository, turnRepository } from '$lib/server/repository'
-import type { GameInitiative } from '$lib/server/repository/types'
+} from '#lib/server/game/service.ts'
+import { reachableTargets } from '#lib/server/game/state.ts'
+import { gameRepository, playerRepository, turnRepository } from '#lib/server/repository/index.ts'
+import type { GameInitiative } from '#lib/server/repository/types.ts'
 
 // ── Timing constants ──────────────────────────────────────────────────────────
 

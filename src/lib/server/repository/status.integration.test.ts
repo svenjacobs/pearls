@@ -6,9 +6,9 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { gameRepository } from '$lib/server/repository/game'
-import { playerRepository } from '$lib/server/repository/player'
-import { getStats } from '$lib/server/repository/status'
+import { gameRepository } from '#lib/server/repository/game.ts'
+import { playerRepository } from '#lib/server/repository/player.ts'
+import { getStats } from '#lib/server/repository/status.ts'
 
 describe('getStats', () => {
   it('returns zeros when Redis is empty', async () => {

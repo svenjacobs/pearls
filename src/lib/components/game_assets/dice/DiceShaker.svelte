@@ -5,7 +5,7 @@
   from a parent (e.g. DiceRoller).
 -->
 <script lang="ts">
-  import * as m from '$lib/paraglide/messages.js'
+  import * as m from '#lib/paraglide/messages.js'
 
   type Props = {
     /** Whether the shake animation is active. */

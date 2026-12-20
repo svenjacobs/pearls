@@ -1,35 +1,35 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('$lib/server/repository', () => ({
+vi.mock('#lib/server/repository/index.ts', () => ({
   sessionRepository: { findById: vi.fn() },
   gameRepository: { getBoardAndStaged: vi.fn() },
   turnRepository: { findCurrentForGame: vi.fn(), save: vi.fn() },
 }))
 
-vi.mock('$lib/server/pubsub', () => ({
+vi.mock('#lib/server/pubsub.ts', () => ({
   publishGameEvent: vi.fn(),
 }))
 
-vi.mock('$lib/server/session/session', () => ({
+vi.mock('#lib/server/session/session.ts', () => ({
   getSessionId: vi.fn(),
 }))
 
-vi.mock('$lib/server/game/turn-flow', () => ({
+vi.mock('#lib/server/game/turn-flow.ts', () => ({
   commitAndAdvanceTurn: vi.fn(),
   endTurnAndAdvance: vi.fn(),
 }))
 
 // Suppress fire-and-forget reactions triggered inside performRoll (service.ts).
-vi.mock('$lib/server/ai/reactions', () => ({
+vi.mock('#lib/server/ai/reactions.ts', () => ({
   triggerAiReactions: vi.fn().mockResolvedValue(undefined),
   hasTripleRoll: vi.fn().mockReturnValue(false),
 }))
 
-import { commitAndAdvanceTurn } from '$lib/server/game/turn-flow'
-import { publishGameEvent } from '$lib/server/pubsub'
-import { gameRepository, sessionRepository, turnRepository } from '$lib/server/repository'
-import type { Turn } from '$lib/server/repository/types'
-import { getSessionId } from '$lib/server/session/session'
+import { commitAndAdvanceTurn } from '#lib/server/game/turn-flow.ts'
+import { publishGameEvent } from '#lib/server/pubsub.ts'
+import { gameRepository, sessionRepository, turnRepository } from '#lib/server/repository/index.ts'
+import type { Turn } from '#lib/server/repository/types.ts'
+import { getSessionId } from '#lib/server/session/session.ts'
 
 import { POST } from './+server'
 

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('$lib/server/redis', () => ({
+vi.mock('#lib/server/redis/index.ts', () => ({
   redis: {
     scan: vi.fn().mockResolvedValue({ cursor: '0', keys: [] }),
   },
@@ -19,11 +19,18 @@ vi.mock('./notify', () => ({
   dispatchGameFinishedNotification: vi.fn().mockResolvedValue(undefined),
 }))
 
-import { isPlayerActive } from '$lib/server/push/activity'
-import { runOnce, startDeferredWorker, stopDeferredWorker } from '$lib/server/push/deferred-worker'
-import { dispatchGameFinishedNotification, dispatchTurnNotification } from '$lib/server/push/notify'
-import { takePendingNotification } from '$lib/server/push/pending'
-import { redis } from '$lib/server/redis'
+import { isPlayerActive } from '#lib/server/push/activity.ts'
+import {
+  runOnce,
+  startDeferredWorker,
+  stopDeferredWorker,
+} from '#lib/server/push/deferred-worker.ts'
+import {
+  dispatchGameFinishedNotification,
+  dispatchTurnNotification,
+} from '#lib/server/push/notify.ts'
+import { takePendingNotification } from '#lib/server/push/pending.ts'
+import { redis } from '#lib/server/redis/index.ts'
 
 const PENDING_KEY = (gameId: string, playerId: string) =>
   `pending-notification:${gameId}:${playerId}`

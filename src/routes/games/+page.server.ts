@@ -1,11 +1,15 @@
 import { error, redirect } from '@sveltejs/kit'
 
+import { leaveGameSession } from '#lib/server/game/leave.ts'
+import { computeScore } from '#lib/server/game/state.ts'
+import {
+  gameRepository,
+  playerRepository,
+  sessionRepository,
+} from '#lib/server/repository/index.ts'
+import type { Game, GameSession, Player } from '#lib/server/repository/types.ts'
+import { getAllSessionIds } from '#lib/server/session/session.ts'
 import { resolve } from '$app/paths'
-import { leaveGameSession } from '$lib/server/game/leave'
-import { computeScore } from '$lib/server/game/state'
-import { gameRepository, playerRepository, sessionRepository } from '$lib/server/repository'
-import type { Game, GameSession, Player } from '$lib/server/repository/types'
-import { getAllSessionIds } from '$lib/server/session/session'
 
 import type { Actions, PageServerLoad } from './$types'
 

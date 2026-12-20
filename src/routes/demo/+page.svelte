@@ -2,8 +2,8 @@
   import { delay } from 'es-toolkit'
   import { untrack } from 'svelte'
 
-  import type { DieModel, DieStatus } from '$lib'
-  import { DiceRoller, GameBoard } from '$lib'
+  import type { DieModel, DieStatus } from '#lib'
+  import { DiceRoller, GameBoard } from '#lib'
   import {
     playBust,
     playDiceShake,
@@ -14,10 +14,10 @@
     playPearlDrop,
     playRowClear,
     playVictory,
-  } from '$lib/audio.js'
-  import Notification from '$lib/components/Notification.svelte'
-  import { notification } from '$lib/notification.svelte'
-  import { REACTION_TYPES, REACTIONS, type ReactionType } from '$lib/reactions'
+  } from '#lib/audio.js'
+  import Notification from '#lib/components/Notification.svelte'
+  import { notification } from '#lib/notification.svelte.ts'
+  import { REACTION_TYPES, REACTIONS, type ReactionType } from '#lib/reactions.ts'
 
   import ReactionFab from '../[inviteCode]/ReactionFab.svelte'
   import type { FloatingReaction } from '../[inviteCode]/ReactionOverlay.svelte'
@@ -269,9 +269,9 @@
               class="flex flex-col items-center justify-center gap-0.5 rounded-t-lg bg-gray-200 py-1.5 text-xs font-medium text-gray-900 dark:bg-gray-700 dark:text-white"
             >
               <span class="text-xs text-gray-500 dark:text-gray-400">row {i + 1}</span>
-              <span class="text-xs text-gray-500 dark:text-gray-400"
-                >{demoBoard[i] - demoStaged[i]}+{demoStaged[i]}/7</span
-              >
+              <span class="text-xs text-gray-500 dark:text-gray-400">
+                {demoBoard[i] - demoStaged[i]}+{demoStaged[i]}/7
+              </span>
             </div>
             <button
               onclick={() => stagePearl(i)}

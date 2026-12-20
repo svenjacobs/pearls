@@ -1,4 +1,4 @@
-import { addGlobalGameHook } from '$lib/server/pubsub'
+import { addGlobalGameHook } from '#lib/server/pubsub.ts'
 
 import type { RequestHandler } from './$types'
 

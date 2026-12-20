@@ -10,8 +10,8 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
 
-  import * as m from '$lib/paraglide/messages.js'
-  import type { ReactionType } from '$lib/reactions'
+  import * as m from '#lib/paraglide/messages.js'
+  import type { ReactionType } from '#lib/reactions.ts'
 
   import ReactionFab from './ReactionFab.svelte'
 

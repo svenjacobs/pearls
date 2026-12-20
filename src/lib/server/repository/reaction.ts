@@ -1,8 +1,8 @@
 import { createId } from '@paralleldrive/cuid2'
 
-import { REACTIONS, type ReactionType } from '$lib/reactions'
-import { REACTION_THROTTLE_MS } from '$lib/server/game/constants'
-import { redis } from '$lib/server/redis'
+import { REACTIONS, type ReactionType } from '#lib/reactions.ts'
+import { REACTION_THROTTLE_MS } from '#lib/server/game/constants.ts'
+import { redis } from '#lib/server/redis/index.ts'
 
 import type { Reaction } from './types'
 

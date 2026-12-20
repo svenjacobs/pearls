@@ -1,12 +1,12 @@
 <script lang="ts">
   import { debounce } from 'es-toolkit'
 
+  import CloseButton from '#lib/components/CloseButton.svelte'
+  import Footer from '#lib/components/Footer.svelte'
+  import ReconnectingBanner from '#lib/components/ReconnectingBanner.svelte'
+  import * as m from '#lib/paraglide/messages.js'
+  import { connectSse } from '#lib/sse.ts'
   import { invalidateAll } from '$app/navigation'
-  import CloseButton from '$lib/components/CloseButton.svelte'
-  import Footer from '$lib/components/Footer.svelte'
-  import ReconnectingBanner from '$lib/components/ReconnectingBanner.svelte'
-  import * as m from '$lib/paraglide/messages.js'
-  import { connectSse } from '$lib/sse'
 
   import type { PageData } from './$types'
   import StatCard from './StatCard.svelte'

@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { MAX_PLAYERS, MIN_PLAYERS } from '$lib/server/game/constants'
-import type { Game, Turn } from '$lib/server/repository/types'
+import { MAX_PLAYERS, MIN_PLAYERS } from '#lib/server/game/constants.ts'
+import type { Game, Turn } from '#lib/server/repository/types.ts'
 
-vi.mock('$lib/server/repository', () => ({
+vi.mock('#lib/server/repository/index.ts', () => ({
   gameRepository: {
     nextPlayerId: vi.fn(),
     setCurrentPlayer: vi.fn(),
@@ -33,16 +33,16 @@ vi.mock('$lib/server/repository', () => ({
   },
 }))
 
-vi.mock('$lib/server/pubsub', () => ({
+vi.mock('#lib/server/pubsub.ts', () => ({
   publishGameEvent: vi.fn(),
 }))
 
-vi.mock('$lib/server/ai/runner', () => ({
+vi.mock('#lib/server/ai/runner.ts', () => ({
   triggerAiIfNeeded: vi.fn().mockResolvedValue(undefined),
 }))
 
-import { publishGameEvent } from '$lib/server/pubsub'
-import { gameRepository, playerRepository, turnRepository } from '$lib/server/repository'
+import { publishGameEvent } from '#lib/server/pubsub.ts'
+import { gameRepository, playerRepository, turnRepository } from '#lib/server/repository/index.ts'
 
 import {
   commitAndAdvanceTurn,

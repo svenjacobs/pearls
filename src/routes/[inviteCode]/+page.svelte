@@ -2,10 +2,8 @@
   import { debounce } from 'es-toolkit'
   import { untrack } from 'svelte'
 
-  import { invalidateAll } from '$app/navigation'
-  import { resolve } from '$app/paths'
-  import type { DieModel } from '$lib'
-  import { DiceRoller, GameBoard } from '$lib'
+  import type { DieModel } from '#lib'
+  import { DiceRoller, GameBoard } from '#lib'
   import {
     isMuted,
     playBust,
@@ -15,20 +13,22 @@
     playLose,
     playVictory,
     toggleMute,
-  } from '$lib/audio.js'
-  import { copyToClipboard } from '$lib/clipboard'
-  import Button from '$lib/components/Button.svelte'
-  import LeaveGameButton from '$lib/components/LeaveGameButton.svelte'
-  import InitiativeBoard from '$lib/components/lobby/InitiativeBoard.svelte'
-  import Notification from '$lib/components/Notification.svelte'
-  import ReconnectingBanner from '$lib/components/ReconnectingBanner.svelte'
-  import ThemeSwitch from '$lib/components/ThemeSwitch.svelte'
-  import { notification } from '$lib/notification.svelte'
-  import * as m from '$lib/paraglide/messages.js'
-  import { getThemeColors } from '$lib/pearl-themes'
-  import { playerDisplayName } from '$lib/player-name'
-  import { connectSse } from '$lib/sse'
-  import { getReactionsEnabled, setReactionsEnabled } from '$lib/storage'
+  } from '#lib/audio.js'
+  import { copyToClipboard } from '#lib/clipboard.ts'
+  import Button from '#lib/components/Button.svelte'
+  import LeaveGameButton from '#lib/components/LeaveGameButton.svelte'
+  import InitiativeBoard from '#lib/components/lobby/InitiativeBoard.svelte'
+  import Notification from '#lib/components/Notification.svelte'
+  import ReconnectingBanner from '#lib/components/ReconnectingBanner.svelte'
+  import ThemeSwitch from '#lib/components/ThemeSwitch.svelte'
+  import { notification } from '#lib/notification.svelte.ts'
+  import * as m from '#lib/paraglide/messages.js'
+  import { getThemeColors } from '#lib/pearl-themes.ts'
+  import { playerDisplayName } from '#lib/player-name.ts'
+  import { connectSse } from '#lib/sse.ts'
+  import { getReactionsEnabled, setReactionsEnabled } from '#lib/storage.ts'
+  import { invalidateAll } from '$app/navigation'
+  import { resolve } from '$app/paths'
 
   import type { PageData } from './$types'
   import OverlayBackdrop from './OverlayBackdrop.svelte'
@@ -604,16 +604,16 @@
         <header class="relative flex flex-none items-center justify-between py-3 md:py-4">
           <div class="text-sm text-gray-600 dark:text-gray-400">
             <p>
-              {playingAsParts[0]}<span class="font-medium text-amber-600 dark:text-amber-400"
-                >{data.player.name}{#if data.player.isAI}
-                  <span title={m.a11y_ai_player()}>🤖</span>{/if}</span
-              >{playingAsParts[1]}
+              {playingAsParts[0]}<span class="font-medium text-amber-600 dark:text-amber-400">
+                {data.player.name}{#if data.player.isAI}
+                  <span title={m.a11y_ai_player()}>🤖</span>{/if}
+              </span>{playingAsParts[1]}
               {#if data.opponents.length > 0}
                 <span class="mx-1.5 text-gray-400 dark:text-gray-500">·</span>
-                {vsParts[0]}<span class="font-medium text-gray-800 dark:text-gray-200"
-                  >{#each data.opponents as o, i (o.id)}{i > 0 ? ', ' : ''}{o.name}{#if o.isAI}
-                      <span title={m.a11y_ai_player()}>🤖</span>{/if}{/each}</span
-                >{vsParts[1]}
+                {vsParts[0]}<span class="font-medium text-gray-800 dark:text-gray-200">
+                  {#each data.opponents as o, i (o.id)}{i > 0 ? ', ' : ''}{o.name}{#if o.isAI}
+                      <span title={m.a11y_ai_player()}>🤖</span>{/if}{/each}
+                </span>{vsParts[1]}
               {/if}
             </p>
           </div>
@@ -776,8 +776,10 @@
                           <div class="flex flex-col items-center gap-0.5">
                             <label
                               for="debug-die-{i}"
-                              class="text-xs text-gray-400 dark:text-gray-500">{i + 1}</label
+                              class="text-xs text-gray-400 dark:text-gray-500"
                             >
+                              {i + 1}
+                            </label>
                             <input
                               id="debug-die-{i}"
                               type="text"

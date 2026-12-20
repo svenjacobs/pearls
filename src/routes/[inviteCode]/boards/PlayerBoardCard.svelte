@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { GameBoard } from '$lib'
-  import * as m from '$lib/paraglide/messages.js'
+  import { GameBoard } from '#lib'
+  import * as m from '#lib/paraglide/messages.js'
 
   type Props = {
     name: string

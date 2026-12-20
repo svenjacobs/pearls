@@ -1,8 +1,8 @@
 import { error, json } from '@sveltejs/kit'
 
-import { SLOTS } from '$lib/server/game/constants'
-import { gameRepository } from '$lib/server/repository'
-import { requireSession } from '$lib/server/request-guards'
+import { SLOTS } from '#lib/server/game/constants.ts'
+import { gameRepository } from '#lib/server/repository/index.ts'
+import { requireSession } from '#lib/server/request-guards.ts'
 
 import type { RequestHandler } from './$types'
 

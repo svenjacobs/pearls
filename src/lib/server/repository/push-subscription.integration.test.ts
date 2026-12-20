@@ -6,8 +6,8 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import type { PushSubscriptionJSON } from '$lib/server/push/types'
-import { pushSubscriptionRepository } from '$lib/server/repository/push-subscription'
+import type { PushSubscriptionJSON } from '#lib/server/push/types.ts'
+import { pushSubscriptionRepository } from '#lib/server/repository/push-subscription.ts'
 
 const PLAYER_A = 'player-a'
 const PLAYER_B = 'player-b'

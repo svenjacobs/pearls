@@ -1,8 +1,8 @@
 import { error, json } from '@sveltejs/kit'
 
-import type { PushSubscriptionJSON } from '$lib/server/push/types'
-import { pushSubscriptionRepository } from '$lib/server/repository'
-import { requireSession } from '$lib/server/request-guards'
+import type { PushSubscriptionJSON } from '#lib/server/push/types.ts'
+import { pushSubscriptionRepository } from '#lib/server/repository/index.ts'
+import { requireSession } from '#lib/server/request-guards.ts'
 
 import type { RequestHandler } from './$types'
 import { isValidPushEndpoint } from './endpoint'

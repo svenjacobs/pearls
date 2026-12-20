@@ -5,8 +5,8 @@
  * API endpoints, by tests, and (in the future) by a replay engine.
  */
 
-import { MAX_PEARLS, SLOTS } from '$lib/server/game/constants'
-import type { Die } from '$lib/server/repository/types'
+import { MAX_PEARLS, SLOTS } from '#lib/server/game/constants.ts'
+import type { Die } from '#lib/server/repository/types.ts'
 
 /** Active die values that the player could still use this roll. */
 const activeValues = (dice: Die[]): number[] =>

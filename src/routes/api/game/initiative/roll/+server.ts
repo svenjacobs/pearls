@@ -1,8 +1,8 @@
 import { error, json } from '@sveltejs/kit'
 
-import { triggerAiInitiativeIfNeeded } from '$lib/server/ai/runner'
-import { performInitiativeRoll } from '$lib/server/game/service'
-import { requireSession } from '$lib/server/request-guards'
+import { triggerAiInitiativeIfNeeded } from '#lib/server/ai/runner.ts'
+import { performInitiativeRoll } from '#lib/server/game/service.ts'
+import { requireSession } from '#lib/server/request-guards.ts'
 
 import type { RequestHandler } from './$types'
 

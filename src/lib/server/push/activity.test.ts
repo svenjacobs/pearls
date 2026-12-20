@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('$lib/server/redis', () => ({
+vi.mock('#lib/server/redis/index.ts', () => ({
   redis: {
     set: vi.fn().mockResolvedValue('OK'),
     del: vi.fn().mockResolvedValue(1),
@@ -8,12 +8,12 @@ vi.mock('$lib/server/redis', () => ({
   },
 }))
 
-vi.mock('$env/dynamic/private', () => ({
-  env: { PUSH_INACTIVITY_SECONDS: '60' },
+vi.mock('$app/env/private', () => ({
+  PUSH_INACTIVITY_SECONDS: '60',
 }))
 
-import { isPlayerActive, markPlayerActive, markPlayerInactive } from '$lib/server/push/activity'
-import { redis } from '$lib/server/redis'
+import { isPlayerActive, markPlayerActive, markPlayerInactive } from '#lib/server/push/activity.ts'
+import { redis } from '#lib/server/redis/index.ts'
 
 describe('markPlayerActive', () => {
   beforeEach(() => vi.clearAllMocks())

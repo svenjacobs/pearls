@@ -10,7 +10,7 @@
  * this roll (maximise progress per turn).
  */
 
-import type { Die } from '$lib/server/repository/types'
+import type { Die } from '#lib/server/repository/types.ts'
 
 export const rowPriority = (row: number): number => {
   if (row >= 11) return 3

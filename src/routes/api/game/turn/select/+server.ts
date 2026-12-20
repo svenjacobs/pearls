@@ -1,7 +1,7 @@
 import { error, json } from '@sveltejs/kit'
 
-import { performSelect } from '$lib/server/game/service'
-import { requireSession } from '$lib/server/request-guards'
+import { performSelect } from '#lib/server/game/service.ts'
+import { requireSession } from '#lib/server/request-guards.ts'
 
 import type { RequestHandler } from './$types'
 

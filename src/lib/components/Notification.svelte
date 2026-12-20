@@ -2,7 +2,7 @@
   import { cubicOut } from 'svelte/easing'
   import { fade, fly } from 'svelte/transition'
 
-  import { notification } from '$lib/notification.svelte'
+  import { notification } from '#lib/notification.svelte.ts'
 
   const config = {
     info: {

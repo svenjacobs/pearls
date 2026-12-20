@@ -1,9 +1,9 @@
 <script lang="ts">
+  import Button from '#lib/components/Button.svelte'
+  import CloseButton from '#lib/components/CloseButton.svelte'
+  import * as m from '#lib/paraglide/messages.js'
   import { invalidateAll } from '$app/navigation'
   import { resolve } from '$app/paths'
-  import Button from '$lib/components/Button.svelte'
-  import CloseButton from '$lib/components/CloseButton.svelte'
-  import * as m from '$lib/paraglide/messages.js'
 
   import type { PageData } from './$types'
   import GameOverviewCard from './GameOverviewCard.svelte'

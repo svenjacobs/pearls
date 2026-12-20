@@ -6,8 +6,8 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { gameRepository } from '$lib/server/repository/game'
-import { turnRepository } from '$lib/server/repository/turn'
+import { gameRepository } from '#lib/server/repository/game.ts'
+import { turnRepository } from '#lib/server/repository/turn.ts'
 
 const INVITE_CODE = 'TURNTEST'
 const PLAYER_ID = 'player-x'

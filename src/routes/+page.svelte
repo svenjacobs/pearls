@@ -1,9 +1,9 @@
 <script lang="ts">
+  import Button from '#lib/components/Button.svelte'
+  import Footer from '#lib/components/Footer.svelte'
+  import ThemeSwitch from '#lib/components/ThemeSwitch.svelte'
+  import * as m from '#lib/paraglide/messages.js'
   import { resolve } from '$app/paths'
-  import Button from '$lib/components/Button.svelte'
-  import Footer from '$lib/components/Footer.svelte'
-  import ThemeSwitch from '$lib/components/ThemeSwitch.svelte'
-  import * as m from '$lib/paraglide/messages.js'
 
   import type { ActionData, PageData } from './$types'
   import InstallPrompt from './InstallPrompt.svelte'
@@ -119,9 +119,9 @@
         <div
           class="h-px flex-1 bg-linear-to-r from-transparent via-gray-300 to-transparent dark:via-gray-600"
         ></div>
-        <span class="text-xs font-medium text-gray-400 dark:text-gray-500"
-          >{m.home_or_enter_code()}</span
-        >
+        <span class="text-xs font-medium text-gray-400 dark:text-gray-500">
+          {m.home_or_enter_code()}
+        </span>
         <div
           class="h-px flex-1 bg-linear-to-r from-transparent via-gray-300 to-transparent dark:via-gray-600"
         ></div>

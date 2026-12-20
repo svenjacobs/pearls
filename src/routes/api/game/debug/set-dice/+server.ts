@@ -1,8 +1,8 @@
 import { error, json } from '@sveltejs/kit'
 
-import { publishGameEvent } from '$lib/server/pubsub'
-import { turnRepository } from '$lib/server/repository'
-import { requireSession, requireTurnForSession } from '$lib/server/request-guards'
+import { publishGameEvent } from '#lib/server/pubsub.ts'
+import { turnRepository } from '#lib/server/repository/index.ts'
+import { requireSession, requireTurnForSession } from '#lib/server/request-guards.ts'
 
 import type { RequestHandler } from './$types'
 

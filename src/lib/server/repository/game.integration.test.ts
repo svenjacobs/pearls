@@ -6,9 +6,9 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { MAX_PLAYERS } from '$lib/server/game/constants'
-import { restartGame, startGameIfReady } from '$lib/server/game/turn-flow'
-import { gameRepository } from '$lib/server/repository/game'
+import { MAX_PLAYERS } from '#lib/server/game/constants.ts'
+import { restartGame, startGameIfReady } from '#lib/server/game/turn-flow.ts'
+import { gameRepository } from '#lib/server/repository/game.ts'
 
 const TEST_INVITE_CODE = 'TESTCODE'
 const PLAYER_A = 'player-a'
@@ -206,7 +206,7 @@ describe('gameRepository', () => {
     await gameRepository.appendGameEvent(game.id, { event: 'player-left', playerId: PLAYER_A })
 
     // Read back via Redis directly to verify persistence
-    const { redis } = await import('$lib/server/redis')
+    const { redis } = await import('#lib/server/redis/index.ts')
     const raw = await redis.lRange(`game:${game.id}:event-log`, 0, -1)
     expect(raw).toHaveLength(2)
     const first = JSON.parse(raw[0])
@@ -227,14 +227,14 @@ describe('gameRepository', () => {
     expect(await gameRepository.findById(game.id)).toBeNull()
     expect(await gameRepository.findByInviteCode(TEST_INVITE_CODE)).toBeNull()
 
-    const { redis } = await import('$lib/server/redis')
+    const { redis } = await import('#lib/server/redis/index.ts')
     const logLen = await redis.lLen(`game:${game.id}:event-log`)
     expect(logLen).toBe(0)
   })
 
   it('delete removes the reactions key', async () => {
     const game = await gameRepository.create(TEST_INVITE_CODE)
-    const { redis } = await import('$lib/server/redis')
+    const { redis } = await import('#lib/server/redis/index.ts')
     await redis.zAdd(`game:${game.id}:reactions`, { score: Date.now(), value: 'test' })
 
     await gameRepository.delete(game)
@@ -244,7 +244,7 @@ describe('gameRepository', () => {
 
   it('delete also removes the initiative key', async () => {
     const game = await gameRepository.create('INITCODE')
-    const { redis } = await import('$lib/server/redis')
+    const { redis } = await import('#lib/server/redis/index.ts')
     await redis.set(`game:${game.id}:initiative`, '{}')
 
     await gameRepository.delete(game)

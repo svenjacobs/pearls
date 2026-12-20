@@ -9,8 +9,8 @@
   import { clamp } from 'es-toolkit'
   import { untrack } from 'svelte'
 
-  import { playPearlDrop, playRowClear } from '$lib/audio.js'
-  import * as m from '$lib/paraglide/messages.js'
+  import { playPearlDrop, playRowClear } from '#lib/audio.js'
+  import * as m from '#lib/paraglide/messages.js'
 
   import Pearl from './Pearl.svelte'
 

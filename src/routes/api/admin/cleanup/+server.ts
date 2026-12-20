@@ -1,9 +1,9 @@
 import { json } from '@sveltejs/kit'
 
-import { env } from '$env/dynamic/private'
-import { logger } from '$lib/server/logger'
-import { publishGameEvent } from '$lib/server/pubsub'
-import { cleanupRepository } from '$lib/server/repository/cleanup'
+import { logger } from '#lib/server/logger.ts'
+import { publishGameEvent } from '#lib/server/pubsub.ts'
+import { cleanupRepository } from '#lib/server/repository/cleanup.ts'
+import * as env from '$app/env/private'
 
 import type { RequestHandler } from './$types'
 

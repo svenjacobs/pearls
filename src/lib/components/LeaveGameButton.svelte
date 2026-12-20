@@ -4,8 +4,8 @@
   Used on the /games overview (leave, with sessionId) and in the waiting lobby (abort).
 -->
 <script lang="ts">
-  import Button from '$lib/components/Button.svelte'
-  import * as m from '$lib/paraglide/messages.js'
+  import Button from '#lib/components/Button.svelte'
+  import * as m from '#lib/paraglide/messages.js'
 
   type Props = {
     action: string

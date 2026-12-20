@@ -28,18 +28,18 @@ Demo at [pearls.svenjacobs.com](https://pearls.svenjacobs.com).
 
 | Layer             | Technology                               |
 | ----------------- | ---------------------------------------- |
-| Framework         | SvelteKit 2 (Svelte 5, SSR)              |
+| Framework         | SvelteKit 3 (Svelte 5, SSR)              |
 | Language          | TypeScript 6                             |
 | Styling           | TailwindCSS v4                           |
 | Build tool        | Vite 8                                   |
-| Test runner       | Vitest 4                                 |
+| Test runner       | Vitest 5                                 |
 | Integration tests | Testcontainers (real Redis in container) |
 | Database          | Redis 8                                  |
 | Realtime          | Server-Sent Events (SSE)                 |
 | Logging           | Pino                                     |
 | i18n              | Paraglide JS                             |
-| PWA               | vite-plugin-pwa + Workbox                |
-| Package manager   | pnpm 11                                  |
+| PWA               | @vite-pwa/sveltekit + Workbox            |
+| Package manager   | pnpm 12                                  |
 | Runtime           | Node.js 26                               |
 | Container         | Docker / Podman                          |
 

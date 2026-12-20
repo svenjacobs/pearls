@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { GameBoard } from '$lib'
-  import CloseButton from '$lib/components/CloseButton.svelte'
-  import * as m from '$lib/paraglide/messages.js'
+  import { GameBoard } from '#lib'
+  import CloseButton from '#lib/components/CloseButton.svelte'
+  import * as m from '#lib/paraglide/messages.js'
 
   // ── Board states used as visual examples ────────────────────────────────────
 
@@ -40,9 +40,11 @@
       <div class="md:flex md:items-start md:gap-8">
         <div class="text-base leading-relaxed text-gray-700 md:flex-1 dark:text-gray-300">
           <p>
-            {m.rules_objective_p1_a()}<strong>{m.rules_objective_p1_strong1()}</strong
-            >{m.rules_objective_p1_b()}<strong>{m.rules_objective_p1_strong2()}</strong
-            >{m.rules_objective_p1_c()}
+            {m.rules_objective_p1_a()}<strong>
+              {m.rules_objective_p1_strong1()}
+            </strong>{m.rules_objective_p1_b()}<strong>
+              {m.rules_objective_p1_strong2()}
+            </strong>{m.rules_objective_p1_c()}
           </p>
           <p class="mt-3">
             {m.rules_objective_p2()}
@@ -63,22 +65,25 @@
         <li class="flex gap-3">
           <span
             class="flex size-6 shrink-0 items-center justify-center rounded-full bg-amber-500 text-xs font-bold text-white"
-            >1</span
           >
+            1
+          </span>
           {m.rules_setup_step1()}
         </li>
         <li class="flex gap-3">
           <span
             class="flex size-6 shrink-0 items-center justify-center rounded-full bg-amber-500 text-xs font-bold text-white"
-            >2</span
           >
+            2
+          </span>
           {m.rules_setup_step2()}
         </li>
         <li class="flex gap-3">
           <span
             class="flex size-6 shrink-0 items-center justify-center rounded-full bg-amber-500 text-xs font-bold text-white"
-            >3</span
           >
+            3
+          </span>
           {m.rules_setup_step3()}
         </li>
       </ol>
@@ -96,8 +101,9 @@
         <li class="flex gap-3">
           <span
             class="flex size-6 shrink-0 items-center justify-center rounded-full bg-amber-500 text-xs font-bold text-white"
-            >1</span
           >
+            1
+          </span>
           <div>
             <strong class="text-gray-900 dark:text-white">{m.rules_step1_strong()}</strong>
             <p class="mt-1 text-gray-600 dark:text-gray-400">
@@ -108,8 +114,9 @@
         <li class="flex gap-3">
           <span
             class="flex size-6 shrink-0 items-center justify-center rounded-full bg-amber-500 text-xs font-bold text-white"
-            >2</span
           >
+            2
+          </span>
           <div>
             <strong class="text-gray-900 dark:text-white">{m.rules_step2_strong()}</strong>
             <p class="mt-1 text-gray-600 dark:text-gray-400">{m.rules_step2_sub()}</p>
@@ -117,15 +124,17 @@
               <li class="flex gap-2">
                 <span
                   class="mt-0.5 shrink-0 font-mono text-xs font-bold text-amber-600 dark:text-amber-400"
-                  >1–6</span
                 >
+                  1–6
+                </span>
                 <span>{m.rules_step2_bullet_low()}</span>
               </li>
               <li class="flex gap-2">
                 <span
                   class="mt-0.5 shrink-0 font-mono text-xs font-bold text-amber-600 dark:text-amber-400"
-                  >7–12</span
                 >
+                  7–12
+                </span>
                 <span>{m.rules_step2_bullet_high()}</span>
               </li>
             </ul>
@@ -134,8 +143,9 @@
         <li class="flex gap-3">
           <span
             class="flex size-6 shrink-0 items-center justify-center rounded-full bg-amber-500 text-xs font-bold text-white"
-            >3</span
           >
+            3
+          </span>
           <div>
             <strong class="text-gray-900 dark:text-white">{m.rules_step3_strong()}</strong>
             <p class="mt-1 text-gray-600 dark:text-gray-400">
@@ -146,8 +156,9 @@
         <li class="flex gap-3">
           <span
             class="flex size-6 shrink-0 items-center justify-center rounded-full bg-amber-500 text-xs font-bold text-white"
-            >4</span
           >
+            4
+          </span>
           <div>
             <strong class="text-gray-900 dark:text-white">{m.rules_step4_strong()}</strong>
             <p class="mt-1 text-gray-600 dark:text-gray-400">
@@ -170,10 +181,11 @@
               {m.rules_example_label()}
             </p>
             <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-              {m.rules_example_p_a()}<span class="font-mono font-bold">4 4 4</span
-              >{m.rules_example_p_b()}<strong>4</strong>{m.rules_example_p_c()}<strong
-                >{m.rules_example_p_strong()}</strong
-              >{m.rules_example_p_d()}
+              {m.rules_example_p_a()}<span class="font-mono font-bold">
+                4 4 4
+              </span>{m.rules_example_p_b()}<strong>4</strong>{m.rules_example_p_c()}<strong>
+                {m.rules_example_p_strong()}
+              </strong>{m.rules_example_p_d()}
             </p>
           </div>
         </div>
@@ -188,8 +200,9 @@
       <div class="md:flex md:items-start md:gap-8">
         <div class="text-base leading-relaxed text-gray-700 md:flex-1 dark:text-gray-300">
           <p>
-            {m.rules_cleared_p1_a()}<strong>{m.rules_cleared_p1_strong()}</strong
-            >{m.rules_cleared_p1_b()}
+            {m.rules_cleared_p1_a()}<strong>
+              {m.rules_cleared_p1_strong()}
+            </strong>{m.rules_cleared_p1_b()}
           </p>
           <p class="mt-3 text-gray-600 dark:text-gray-400">
             {m.rules_cleared_p2()}

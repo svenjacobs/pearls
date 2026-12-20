@@ -6,13 +6,13 @@
 <script lang="ts">
   import { untrack } from 'svelte'
 
-  import Button from '$lib/components/Button.svelte'
-  import Die from '$lib/components/game_assets/dice/Die.svelte'
-  import { notification } from '$lib/notification.svelte'
-  import * as m from '$lib/paraglide/messages'
-  import { playerDisplayName } from '$lib/player-name'
-  import type { GameInitiative } from '$lib/server/repository/types'
-  import type { Player } from '$lib/server/repository/types'
+  import Button from '#lib/components/Button.svelte'
+  import Die from '#lib/components/game_assets/dice/Die.svelte'
+  import { notification } from '#lib/notification.svelte.ts'
+  import * as m from '#lib/paraglide/messages.js'
+  import { playerDisplayName } from '#lib/player-name.ts'
+  import type { GameInitiative } from '#lib/server/repository/types.ts'
+  import type { Player } from '#lib/server/repository/types.ts'
 
   type Props = {
     initiative: GameInitiative

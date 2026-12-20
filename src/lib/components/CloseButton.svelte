@@ -1,7 +1,7 @@
 <script lang="ts">
+  import * as m from '#lib/paraglide/messages.js'
   import { goto } from '$app/navigation'
   import { resolve } from '$app/paths'
-  import * as m from '$lib/paraglide/messages.js'
 
   let fired = false
 

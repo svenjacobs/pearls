@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { playerRepository } from '$lib/server/repository/player'
+import { playerRepository } from '#lib/server/repository/player.ts'
 
 describe('playerRepository', () => {
   // ── create / findById ──────────────────────────────────────────────────────

@@ -1,9 +1,9 @@
-import webpush from 'web-push'
+import * as webpush from 'web-push'
 
-import { env } from '$env/dynamic/private'
-import * as m from '$lib/paraglide/messages.js'
-import { logger } from '$lib/server/logger'
-import { playerRepository, pushSubscriptionRepository } from '$lib/server/repository'
+import * as m from '#lib/paraglide/messages.js'
+import { logger } from '#lib/server/logger.ts'
+import { playerRepository, pushSubscriptionRepository } from '#lib/server/repository/index.ts'
+import * as env from '$app/env/private'
 
 import { isPlayerActive } from './activity'
 import { clearPendingNotification, setPendingNotification } from './pending'

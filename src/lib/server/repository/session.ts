@@ -1,6 +1,6 @@
 import { createId } from '@paralleldrive/cuid2'
 
-import { redis } from '$lib/server/redis'
+import { redis } from '#lib/server/redis/index.ts'
 
 import type { GameSession } from './types'
 
